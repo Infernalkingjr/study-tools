@@ -62,6 +62,8 @@ h2 { font-size: 18px; margin: 32px 0 12px; }
 }
 .top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
 .name { font-weight: 600; }
+.name a { color: var(--accent); text-decoration: none; }
+.name a:hover { text-decoration: underline; }
 .score { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 3ch; text-align: right; }
 .desc { color: var(--muted); font-size: 14px; margin: 2px 0 10px; }
 .track { height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
@@ -103,24 +105,24 @@ var groups = [
 ];
 
 var tools = [
-  { g: 0, name: "ChatGPT Study Mode", score: 88, desc: "Walks you through a problem step by step with questions and doesn't just hand over the answer." },
-  { g: 0, name: "Claude Learning Mode", score: 85, desc: "Available on Claude.ai, and it also uses a Socratic approach." },
-  { g: 0, name: "Gemini Guided Learning", score: 86, desc: "Google's tutoring mode, and it also accepts photos of problems." },
-  { g: 0, name: "Brainly Tutor / Ginny", score: 62, desc: "AI help paired with a large Q&A community." },
-  { g: 0, name: "Quizlet Q-Chat", score: 65, desc: "An AI tutor built around your flashcard sets." },
-  { g: 0, name: "Synthesis Tutor", score: 55, desc: "Aimed at younger kids and math." },
-  { g: 0, name: "MagicSchool / SchoolAI", score: 58, desc: "Built for teachers, who can set up guided AI tutors for their class." },
-  { g: 1, name: "Google Lens", score: 84, desc: "Socratic was shut down and folded into Lens and Gemini, so this is the official replacement." },
-  { g: 1, name: "Photomath", score: 80, desc: "Google owns it now, but it's still available." },
-  { g: 1, name: "Microsoft Math Solver", score: 82, desc: "Free, shows steps, includes graphs." },
-  { g: 1, name: "Mathway", score: 68, desc: "By Chegg, covers a wide range up to calculus and statistics." },
-  { g: 1, name: "Symbolab", score: 83, desc: "Very detailed steps, strong for calculus." },
-  { g: 1, name: "Gauth (Gauthmath)", score: 72, desc: "Photo solver plus AI explanations." },
-  { g: 1, name: "Answer.AI / Question.AI", score: 60, desc: "Photo homework help across subjects." },
-  { g: 1, name: "Wolfram Alpha", score: 87, desc: "Very accurate, but showing the steps needs Pro." },
-  { g: 2, name: "Khan Academy", score: 90, desc: "Free lessons, plus Khanmigo itself." },
-  { g: 2, name: "IXL / DeltaMath", score: 74, desc: "Practice that adapts to your level." },
-  { g: 2, name: "Desmos / GeoGebra", score: 85, desc: "Graphing and visual math. GeoGebra also has a photo solver." }
+  { g: 0, name: "ChatGPT Study Mode", urls: ["https://chatgpt.com"], score: 88, desc: "Walks you through a problem step by step with questions and doesn't just hand over the answer." },
+  { g: 0, name: "Claude Learning Mode", urls: ["https://claude.ai"], score: 85, desc: "Available on Claude.ai, and it also uses a Socratic approach." },
+  { g: 0, name: "Gemini Guided Learning", urls: ["https://gemini.google.com"], score: 86, desc: "Google's tutoring mode, and it also accepts photos of problems." },
+  { g: 0, name: "Brainly Tutor / Ginny", urls: ["https://brainly.com"], score: 62, desc: "AI help paired with a large Q&A community." },
+  { g: 0, name: "Quizlet Q-Chat", urls: ["https://quizlet.com"], score: 65, desc: "An AI tutor built around your flashcard sets." },
+  { g: 0, name: "Synthesis Tutor", urls: ["https://www.synthesis.com/tutor"], score: 55, desc: "Aimed at younger kids and math." },
+  { g: 0, name: "MagicSchool / SchoolAI", urls: ["https://www.magicschool.ai", "https://schoolai.com"], score: 58, desc: "Built for teachers, who can set up guided AI tutors for their class." },
+  { g: 1, name: "Google Lens", urls: ["https://lens.google"], score: 84, desc: "Socratic was shut down and folded into Lens and Gemini, so this is the official replacement." },
+  { g: 1, name: "Photomath", urls: ["https://photomath.com"], score: 80, desc: "Google owns it now, but it's still available." },
+  { g: 1, name: "Microsoft Math Solver", urls: ["https://math.microsoft.com"], score: 82, desc: "Free, shows steps, includes graphs." },
+  { g: 1, name: "Mathway", urls: ["https://www.mathway.com"], score: 68, desc: "By Chegg, covers a wide range up to calculus and statistics." },
+  { g: 1, name: "Symbolab", urls: ["https://www.symbolab.com"], score: 83, desc: "Very detailed steps, strong for calculus." },
+  { g: 1, name: "Gauth (Gauthmath)", urls: ["https://www.gauthmath.com"], score: 72, desc: "Photo solver plus AI explanations." },
+  { g: 1, name: "Answer.AI / Question.AI", urls: ["https://www.questionai.com"], score: 60, desc: "Photo homework help across subjects." },
+  { g: 1, name: "Wolfram Alpha", urls: ["https://www.wolframalpha.com"], score: 87, desc: "Very accurate, but showing the steps needs Pro." },
+  { g: 2, name: "Khan Academy", urls: ["https://www.khanacademy.org"], score: 90, desc: "Free lessons, plus Khanmigo itself." },
+  { g: 2, name: "IXL / DeltaMath", urls: ["https://www.ixl.com", "https://www.deltamath.com"], score: 74, desc: "Practice that adapts to your level." },
+  { g: 2, name: "Desmos / GeoGebra", urls: ["https://www.desmos.com", "https://www.geogebra.org"], score: 85, desc: "Graphing and visual math. GeoGebra also has a photo solver." }
 ];
 
 var mode = "group";
@@ -138,7 +140,16 @@ function card(t) {
     '<div class="top"><span class="name"></span><span class="score"></span></div>' +
     '<div class="desc"></div>' +
     '<div class="track" role="meter" aria-valuemin="0" aria-valuemax="100"><div class="fill"></div></div>';
-  el.querySelector(".name").textContent = t.name;
+  var nm = el.querySelector(".name");
+  t.name.split(" / ").forEach(function (part, i) {
+    if (i) nm.appendChild(document.createTextNode(" / "));
+    var u = t.urls[i] || (i === 0 ? null : t.urls[0]);
+    if (!u || (i > 0 && !t.urls[i])) { nm.appendChild(document.createTextNode(part)); return; }
+    var a = document.createElement("a");
+    a.href = u; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = part;
+    nm.appendChild(a);
+  });
   el.querySelector(".desc").textContent = t.desc;
   var s = el.querySelector(".score");
   s.textContent = t.score;
